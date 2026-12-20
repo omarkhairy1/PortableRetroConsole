@@ -18,12 +18,13 @@ The frame is 128×160 pixels with RGB565 color format (each pixel is represented
 | ------------ | ------------ |
 | 0xFF56 | 0x56FF |
 ## Developing Games
-The game code has to be 20480 bytes placed at the start of the external FLASH (cartridge). If the game is smaller, apply padding like 0xFF for the CRC calculation.
+The game has to be 20480 bytes placed at the start of the external FLASH (cartridge). If the game is smaller, apply padding like 0xFF for the CRC calculation.
 The first 4 bytes have to be zeroed then CRC is calculated for the whole 20480 bytes, then the calculated result is placed in the first 4 bytes. More information about CRC is in the CRC verification section.
 
 Game code considerations:
+ - The game memory starts at 0x2000B000 - This memory includes the code and its "RAM"
  - The stack start address is at 0x2000FFFC
- - The frame is to be stored at 0x20010000
+ - The frame is to be stored at 0x20001000
  - The batteries voltage ADC measurement is written by the system on 0x2000FFFD (BYTE)
  - The status of the 8 buttons is written by the system on 0x2000FFFE (BYTE) - The first bit indicates the status of BUTTON_1 and so on
  - The game code asks the system to send the frame though a supervisor call: ``asm("SVC 0x0");``
@@ -41,13 +42,10 @@ The system enforces MPU protections, these are the accessible sections for the g
 | Range | Access Type | Notes |
 | ------------ | ------------ | ------------ |
 | 0x20000000 - 0x20000FFF | Read only | System RAM section |
-| 0x20001000 - 0x2000FFFF | Read/Write | Game code + its "RAM" section* |
-| 0x08000000 - 0x0807FFFF | Read only | STM32 FLASH memory |
-| 0x40000000 - 0x40000FFF | Read/Write | TIM2, TIM3, TIM4 & TIM5 registers** |
-
-*The developer can organize "code" and "RAM" sections as they see fit.
-
-**Interrupts are disabled.
+| 0x20001000 - 0x2000FFFF | Read/Write | Frame & game memory sections |
+| 0x08000000 - 0x0803FFFF | Read only | STM32 FLASH memory |
+| 0x40000000 - 0x40000FFF | Read/Write | TIM2, TIM3, TIM4 & TIM5 registers* |
+*Interrupts are disabled.
 ## Licenses
  - Demo - Unlicense
  - Firmware - BSD 2-Clause
