@@ -25,24 +25,24 @@ Each image is 40,960 bytes (see [TFT Screen](#tft-screen)).
 
 The display frame is 128 × 160 pixels in RGB565 format. Each pixel uses 2 bytes, so a frame is 40,960 bytes.
 
-Pixel bytes are stored in swapped order. For example, the RGB565 value `0xFF56` is stored as `0x56FF`.
+Pixel bytes are stored in swapped order. For example, to display the RGB565 color `0xFF56`, write `0x56FF` to the frame buffer.
 
 ## Game Development
 
-The game image must be 20,480 bytes and placed at the beginning of the external flash cartridge. If the game is smaller, pad it to 20,480 bytes with a value of your choice (for example, 0xFF).
+The game image must be 20,480 bytes and placed at the beginning of the external flash cartridge. If the game is smaller, pad it to 20,480 bytes with a value of your choice (for example, 0xFF). Include the padding when calculating the CRC, and store that same padded image on the cartridge.
 
-To calculate the CRC, set the first 4 bytes to '0x00', then calculate the CRC over all 20,480 bytes. Store the resulting CRC in the first 4 bytes. See [CRC Verification](#crc-verification) for details.
+To calculate the CRC, set the first 4 bytes to `0x00`, then calculate the CRC over all 20,480 bytes. Store the resulting CRC in the first 4 bytes. See [CRC Verification](#crc-verification) for details.
 
 Game code considerations:
 
 - The game image is loaded at `0x2000B000`. This region holds the game code and its RAM.
-- The game code stack starts at `0x2000FFFC`.
+- The game code’s stack pointer is initialized to `0x2000FFFC`.
 - The system writes the battery-voltage ADC measurement to `0x2000FFFD` (byte).
 - The system writes the status of the 8 buttons to `0x2000FFFE` (byte). Bit 0 is `BUTTON_1`, bit 1 is `BUTTON_2`, and so on.
 - The frame start address is `0x20001000`.
 - The game code can request that the system sends the frame by issuing a supervisor call: `asm("SVC 0x0");`
 - After a frame is sent successfully, the system writes `1` to `0x2000FFFF` (byte). The game code must clear this byte manually.
-- Game code runs in unprivileged mode. It may use only unprivileged instructions and the memory regions as listed in [Memory Regions](#memory-regions).
+- Game code runs in unprivileged mode. It may use only unprivileged instructions and the memory regions listed in [Memory Regions](#memory-regions).
 
 ## CRC Verification
 
