@@ -19,6 +19,7 @@ How checksum verification works:
  - Calculate CRC32 for the 20480 bytes - 4 bytes at a time
  - Compare the calculated value with the saved value
  - Execute the code if it's correct, otherwise show error screen
+
 Game code considerations:
  - The stack start address is at 0x2000FFFC
  - The batteries voltage ADC measurement is given at 0x2000FFFD (BYTE)
