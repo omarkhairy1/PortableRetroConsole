@@ -15,7 +15,7 @@ Flash `Firmware.bin` starting at `0x08000000`. The final flash sector, sector 5,
 
 Each image is 40,960 bytes (see [TFT Screen](#tft-screen)).
 
-## Clock
+## Clock Configuration
 
 - CPU: 64 MHz
 - Display and cartridge SPI (SPI1): 32 MHz
