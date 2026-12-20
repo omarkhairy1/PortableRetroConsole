@@ -6,7 +6,7 @@ In this repository, I've provided the schematic, firmware and a demo game source
  - CPU runs at 64MHz
  - Screen SPI runs at 32MHz
  - Timers run at 64MHz (can be prescaled)
-## Boot Loader
+## Firmware
 Firmware.bin is to be flashed at 0x08000000 (sector 0). The last sector is reserved for the following images:
 - Splash screen: The first thing that shows up and remains until the game is loaded - store at 0x08020000 (40960 bytes).
 - Error screen: It appears when it cannot load the game or when a checksum error is detected - store at 0x0802A000 (40960 bytes).
@@ -23,7 +23,7 @@ Game code considerations:
  - The stack start address is at 0x2000FFFC
  - The batteries voltage ADC measurement is given at 0x2000FFFD (BYTE)
  - The status of the 8 buttons is recorded on 0x2000FFFE (BYTE) - The first bit indicates the status of BUTTON_1 and so on
- - The game code asks the core to send the frame though a supervisor call: ``asm("SVC 0x0");``
+ - The game code asks the system to send the frame though a supervisor call: ``asm("SVC 0x0");``
  - When a frame is sent successfully, a one is place at 0x2000FFFF (BYTE) - You have to manually clear it in the game code
  - The game code runs in restricted (unprivileged) mode and is limited to unprivileged instructions and the memory regions mentioned in the memory regions section
 ## TFT Screen
@@ -32,15 +32,15 @@ The frame is 128×160 pixels with RGB565 color format (each pixel is represented
 | ------------ | ------------ |
 | 0xFF56 | 0x56FF |
 ## Memory Regions
-The boot loader enforces MPU protections, these are the accessible sections for the game (user) code:
+The system enforces MPU protections, these are the accessible sections for the game (user) code:
 | Range | Access Type | Notes |
 | ------------ | ------------ | ------------ |
-| 0x20000000 - 0x20000FFF | Read only | Boot loader RAM section |
+| 0x20000000 - 0x20000FFF | Read only | System RAM section |
 | 0x20001000 - 0x2000FFFF | Read/Write | Game code + its "RAM" section* |
 | 0x08000000 - 0x0807FFFF | Read only | STM32 FLASH memory |
 | 0x40000000 - 0x40000FFF | Read/Write | TIM2, TIM3, TIM4 & TIM5 registers** |
 
-*Developer can organize "code" and "RAM" sections as they see fit.
+*The developer can organize "code" and "RAM" sections as they see fit.
 
 **Interrupts are disabled.
 ## Licenses
