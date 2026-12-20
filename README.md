@@ -52,7 +52,6 @@ Game code considerations:
 
 where:
 
-- V: recorded voltage
 - B: value at `0x2000FFFD`
 - D: voltage divider ratio calculated from the schematic (0.5 by default)
 
