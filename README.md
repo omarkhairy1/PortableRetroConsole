@@ -2,14 +2,21 @@
 ## Introduction
 Portable Retro Console is an STM32F401CCU6-powered handheld console that uses an ST7735S TFT screen and runs on 3xAAA batteries.
 In this repository, I've provided the schematic, firmware and a demo game source code.
-## Specs
- - CPU runs at 64MHz
- - Screen SPI runs at 32MHz
- - Timers run at 64MHz (can be prescaled)
 ## Firmware
-Firmware.bin is to be flashed at 0x08000000 (sector 0). The last sector is reserved for the following images:
-- Splash screen: The first thing that shows up and remains until the game is loaded - store at 0x08020000 (40960 bytes).
-- Error screen: It appears when it cannot load the game or when a checksum error is detected - store at 0x0802A000 (40960 bytes).
+Firmware.bin is to be flashed at 0x08000000 (sector 0). The last sector (sector 5) is reserved for the following images:
+- Splash screen - 0x08020000: The first thing that shows up and remains until the game is loaded.
+- Error screen - 0x0802A000: It appears when the system cannot load the game or when a checksum error is detected.
+
+Each image is 40960 bytes (check TFT screen section).
+## Clock
+ - CPU runs at 64MHz
+ - Screen & cartridge SPI (SPI1) runs at 32MHz
+ - General-purpose timers run at 64MHz (can be prescaled)
+## TFT Screen
+The frame is 128×160 pixels with RGB565 color format (each pixel is represented in 2 bytes), so frames are 40960 bytes. The 2 bytes are swapped, so for example:
+| Color code | Stored pixel |
+| ------------ | ------------ |
+| 0xFF56 | 0x56FF |
 ## Developing Games
 The game code has to be 20480 bytes placed at the start of the external FLASH (cartridge). If the game is smaller, apply padding like 0xFF for the CRC calculation.
 The first 4 bytes have to be zeroed then CRC is calculated for the whole 20480 bytes, then the calculated result is placed in the first 4 bytes. More information about CRC is in the CRC verification section.
@@ -29,11 +36,6 @@ The MCU CRC unit uses the fixed polynomial 0x04C11DB7 and a reset value of 0xFFF
  - Calculate CRC for the 20480 bytes
  - Compare the calculated value with the saved value
  - Execute the code if it's correct, otherwise show the error screen
-## TFT Screen
-The frame is 128×160 pixels with RGB565 color format (each pixel is represented in 2 bytes). The 2 bytes are swapped, so for example:
-| Color code | Stored pixel |
-| ------------ | ------------ |
-| 0xFF56 | 0x56FF |
 ## Memory Regions
 The system enforces MPU protections, these are the accessible sections for the game (user) code:
 | Range | Access Type | Notes |
