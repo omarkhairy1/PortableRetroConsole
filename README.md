@@ -37,11 +37,12 @@ Game code considerations:
 
 - The game image is loaded at `0x2000B000`. This region holds the game code and its RAM.
 - The game code’s stack pointer is initialized to `0x2000FFFC`.
-- The system writes the battery-voltage ADC measurement to `0x2000FFFD` (byte).
-- The system writes the status of the 8 buttons to `0x2000FFFE` (byte). Bit 0 is `BUTTON_1`, bit 1 is `BUTTON_2`, and so on.
+- The system starts game code execution from the address stored at `0x2000B004` (4 bytes).
+- The system writes the battery-voltage ADC measurement to `0x2000FFFD` (1 byte).
+- The system writes the status of the 8 buttons to `0x2000FFFE` (1 byte). Bit 0 is `BUTTON_1`, bit 1 is `BUTTON_2`, and so on. The buttons are connected to input pull-up pins but the system inverts the readings before writing to the status byte, so expect active-high logic.
 - The frame start address is `0x20001000`.
-- The game code can request that the system sends the frame by issuing a supervisor call: `asm("SVC 0x0");`
-- After a frame is sent successfully, the system writes `1` to `0x2000FFFF` (byte). The game code must clear this byte manually.
+- The game code can request that the system sends the frame by issuing a supervisor call, for example: `asm("SVC 0x0");`. The SVC immediate value is ignored by the system.
+- After a frame is sent successfully, the system writes `1` to `0x2000FFFF` (1 byte). The game code must clear this byte manually.
 - Game code runs in unprivileged mode. It may use only unprivileged instructions and the memory regions listed in [Memory Regions](#memory-regions).
 
 ## CRC Verification
