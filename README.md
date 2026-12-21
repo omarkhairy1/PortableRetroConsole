@@ -19,12 +19,12 @@ This repository contains the schematic, firmware, and source code for a demo gam
 
 ### Firmware
 
-Flash `Firmware.bin` starting at `0x08000000`. The final flash sector, sector 5, is reserved for these images:
+Flash `Firmware.bin` starting at `0x08000000`. The final flash sector, sector 5, is reserved for these pictures:
 
 - **Splash screen** — `0x08020000`: displayed at startup and remains visible until the game has loaded.
 - **Error screen** — `0x0802A000`: displayed if the system cannot load the game or detects a checksum error.
 
-Each image is 40,960 bytes (see [TFT Screen](#tft-screen)).
+Each pictures is 40,960 bytes (see [TFT Screen](#tft-screen)).
 
 ### Clock Configuration
 
