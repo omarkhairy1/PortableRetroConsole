@@ -1,6 +1,6 @@
 # Portable Retro Console
 
-Portable Retro Console is an STM32F401CCU6 handheld console that boots games from external flash cartridges and is powered by AAA batteries.
+Portable Retro Console is an STM32 handheld console that boots games from external flash cartridges and is powered by AAA batteries.
 
 This repository contains the schematic, firmware, and source code for a demo game.
 
@@ -87,7 +87,7 @@ The system enforces MPU protections. Game (user) code can access these regions:
 | Range | Access | Notes |
 | --- | --- | --- |
 | `0x20000000–0x20000FFF` | Read-only | System RAM |
-| `0x20001000–0x2000FFFF` | Read/write | Frame and game memory |
+| `0x20001000–0x2000FFFF` | Read/write | Frame buffer and game memory |
 | `0x08000000–0x0803FFFF` | Read-only | STM32 flash |
 | `0x40000000–0x40000FFF` | Read/write | TIM2, TIM3, TIM4, and TIM5 registers* |
 
